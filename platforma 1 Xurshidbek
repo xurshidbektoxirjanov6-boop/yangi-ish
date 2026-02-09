@@ -1,0 +1,2903 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German Master | Premium Deutsch Lernplattform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap">
+    <style>
+        /* Grundlegende Reset- und Variablendefinitionen */
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #283593;
+            --accent-color: #5c6bc0;
+            --success-color: #43a047;
+            --danger-color: #e53935;
+            --warning-color: #fb8c00;
+            --light-color: #f5f5f5;
+            --dark-color: #121212;
+            --text-color: #333;
+            --text-light: #fff;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            
+            /* Tag/Nacht-Modus Variablen */
+            --bg-color: #ffffff;
+            --card-bg: #f9f9f9;
+            --header-bg: #ffffff;
+            --footer-bg: #2c3e50;
+            --nav-bg: #ffffff;
+            --input-bg: #ffffff;
+            --border-color: #e0e0e0;
+        }
+        
+        .night-mode {
+            --primary-color: #7986cb;
+            --secondary-color: #5c6bc0;
+            --accent-color: #9fa8da;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --header-bg: #1a1a1a;
+            --footer-bg: #0d0d0d;
+            --nav-bg: #1a1a1a;
+            --input-bg: #2d2d2d;
+            --border-color: #333;
+            --text-color: #e0e0e0;
+            --text-light: #f5f5f5;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+        
+        /* Header und Navigation */
+        header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, #1a237e, #5c6bc0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .night-mode .logo h1 {
+            background: linear-gradient(90deg, #7986cb, #9fa8da);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+        
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            color: var(--primary-color);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+        
+        /* Hero Bereich */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 50px;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        /* Level-Bereich */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+        
+        .levels {
+            padding: 60px 0;
+        }
+        
+        .level-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .level-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .level-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+        
+        .level-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .level-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .level-card p {
+            margin-bottom: 20px;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+        
+        /* Features Bereich */
+        .features {
+            padding: 60px 0;
+            background-color: var(--card-bg);
+        }
+        
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .feature-card {
+            background-color: var(--bg-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--text-light);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Modal für Login/Registrierung */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--bg-color);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+        
+        .modal h2 {
+            margin-bottom: 25px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(28, 100, 242, 0.1);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--nav-bg);
+                box-shadow: var(--shadow);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            nav a {
+                padding: 12px 20px;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+        
+        /* Seite-spezifische Stile */
+        .page-content {
+            min-height: 70vh;
+            padding: 40px 0;
+        }
+        
+        /* Vocabulary Page Styles */
+        .vocab-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .vocab-sidebar {
+            width: 250px;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .vocab-sidebar h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--primary-color);
+        }
+        
+        .category-list {
+            list-style: none;
+        }
+        
+        .category-list li {
+            margin-bottom: 10px;
+        }
+        
+        .category-list a {
+            display: block;
+            padding: 10px 15px;
+            background-color: var(--bg-color);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+        
+        .category-list a:hover, .category-list a.active {
+            border-left-color: var(--primary-color);
+            background-color: rgba(28, 100, 242, 0.1);
+        }
+        
+        .vocab-main {
+            flex: 1;
+        }
+        
+        .vocab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .vocab-search {
+            width: 300px;
+            position: relative;
+        }
+        
+        .vocab-search input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+        }
+        
+        .vocab-search i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+        
+        .vocab-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .vocab-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+        
+        .vocab-word {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .article {
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .der {
+            background-color: #2196F3; /* Blau für der */
+        }
+        
+        .die {
+            background-color: #E91E63; /* Pink für die */
+        }
+        
+        .das {
+            background-color: #4CAF50; /* Grün für das */
+        }
+        
+        .word-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .translation {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            opacity: 0.9;
+        }
+        
+        .example {
+            font-style: italic;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+        
+        /* Grammar Page Styles */
+        .grammar-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .grammar-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .grammar-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .grammar-level {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .grammar-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .grammar-card p {
+            margin-bottom: 20px;
+            color: var(--text-color);
+            opacity: 0.9;
+        }
+        
+        /* Practice Page Styles */
+        .practice-container {
+            max-width: 800px;
+            margin: 30px auto 0;
+        }
+        
+        .practice-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .practice-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .practice-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .practice-option {
+            background-color: var(--bg-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            width: 200px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .practice-option:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .practice-option i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Games Page Styles */
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+        
+        .game-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .game-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Tests Page Styles */
+        .tests-container {
+            max-width: 900px;
+            margin: 30px auto 0;
+        }
+        
+        .test-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+        
+        .test-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .test-level {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .test-questions {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+        
+        .test-card p {
+            margin-bottom: 20px;
+            color: var(--text-color);
+            opacity: 0.9;
+        }
+        
+        /* Daily Lessons Styles */
+        .daily-container {
+            max-width: 800px;
+            margin: 30px auto 0;
+        }
+        
+        .daily-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+        }
+        
+        .daily-date {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+        
+        .daily-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .daily-content {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        
+        .daily-content h4 {
+            margin: 20px 0 10px;
+            color: var(--text-color);
+        }
+        
+        .daily-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            margin: 20px 0;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+            width: 0;
+            transition: width 1s ease-in-out;
+        }
+        
+        /* Custom Quiz Builder Styles */
+        .quiz-builder {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .quiz-builder h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .builder-form {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .question-list {
+            margin-top: 30px;
+        }
+        
+        .question-item {
+            background-color: var(--bg-color);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .question-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .edit-btn {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .delete-btn {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        /* Responsive adjustments for inner pages */
+        @media (max-width: 768px) {
+            .vocab-container {
+                flex-direction: column;
+            }
+            
+            .vocab-sidebar {
+                width: 100%;
+                position: static;
+            }
+            
+            .vocab-search {
+                width: 100%;
+            }
+            
+            .vocab-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animation for smooth page transitions */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page-section {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* User Dashboard */
+        .user-dashboard {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .user-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .user-level {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: var(--bg-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+        
+        /* Import/Export Section */
+        .data-management {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .data-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        /* Rating System */
+        .rating {
+            margin: 20px 0;
+        }
+        
+        .stars {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .star {
+            font-size: 1.5rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .star.active {
+            color: #FFD700;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            color: white;
+            z-index: 3000;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.success {
+            background-color: var(--success-color);
+        }
+        
+        .notification.error {
+            background-color: var(--danger-color);
+        }
+        
+        .notification.info {
+            background-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header mit Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">GM</div>
+                    <h1>German Master</h1>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home" class="active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#vocabulary" data-page="vocabulary"><i class="fas fa-book"></i> Vokabeln</a></li>
+                        <li><a href="#grammar" data-page="grammar"><i class="fas fa-language"></i> Grammatik</a></li>
+                        <li><a href="#practice" data-page="practice"><i class="fas fa-pen"></i> Übung</a></li>
+                        <li><a href="#games" data-page="games"><i class="fas fa-gamepad"></i> Spiele</a></li>
+                        <li><a href="#tests" data-page="tests"><i class="fas fa-clipboard-list"></i> Tests</a></li>
+                        <li><a href="#daily" data-page="daily"><i class="fas fa-calendar-day"></i> Tägliche Lektion</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="user-controls">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <div class="auth-buttons" id="authButtons">
+                        <button class="btn btn-outline" id="loginBtn">Anmelden</button>
+                        <button class="btn btn-primary" id="signupBtn">Registrieren</button>
+                    </div>
+                    
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="btn btn-primary" id="userDashboardBtn">
+                            <i class="fas fa-user"></i> Mein Konto
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hauptinhalt -->
+    <main id="mainContent">
+        <!-- Home Seite -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="container">
+                    <h2>Deutsch lernen mit German Master</h2>
+                    <p>Die ultimative Plattform, um Deutsch von A1 bis C2 zu lernen. Mit interaktiven Übungen, Vokabeltrainer, Grammatiklektionen und mehr.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="startLearningBtn">Jetzt lernen</button>
+                        <button class="btn btn-outline" style="background-color: white; color: #1a237e;">Demo ansehen</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="levels">
+                    <h2 class="section-title">Deutsch Niveaus</h2>
+                    <div class="level-cards">
+                        <div class="level-card">
+                            <div class="level-icon">A1</div>
+                            <h3>Anfänger</h3>
+                            <p>Grundlegende Sätze und Ausdrücke für den Alltag</p>
+                            <button class="btn btn-outline">Starten</button>
+                        </div>
+                        <div class="level-card">
+                            <div class="level-icon">A2</div>
+                            <h3>Grundlagen</h3>
+                            <p>Einfache Kommunikation in vertrauten Situationen</p>
+                            <button class="btn btn-outline">Starten</button>
+                        </div>
+                        <div class="level-card">
+                            <div class="level-icon">B1</div>
+                            <h3>Mittelstufe</h3>
+                            <p>Klare Standardsprache zu vertrauten Themen</p>
+                            <button class="btn btn-outline">Starten</button>
+                        </div>
+                        <div class="level-card">
+                            <div class="level-icon">B2</div>
+                            <h3>Obere Mittelstufe</h3>
+                            <p>Detailierte Texte zu konkreten und abstrakten Themen</p>
+                            <button class="btn btn-outline">Starten</button>
+                        </div>
+                        <div class="level-card">
+                            <div class="level-icon">C1</div>
+                            <h3>Fortgeschritten</h3>
+                            <p>Anspruchsvolle, längere Texte verstehen und sich fließend ausdrücken</p>
+                            <button class="btn btn-outline">Starten</button>
+                        </div>
+                        <div class="level-card">
+                            <div class="level-icon">C2</div>
+                            <h3>Kompetenz</h3>
+                            <p>Alles, was Sie lesen oder hören, mühelos verstehen</p>
+                            <button class="btn btn-outline">Starten</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="features">
+                    <h2 class="section-title">Unsere Funktionen</h2>
+                    <div class="feature-cards">
+                        <div class="feature-card">
+                            <i class="fas fa-database"></i>
+                            <h3>10.000+ Vokabeln</h3>
+                            <p>Umfangreiche Datenbank mit deutscher Vokabeln, sortiert nach Themen und Niveaus.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-robot"></i>
+                            <h3>KI-gestütztes Lernen</h3>
+                            <p>Intelligente Algorithmen passen sich Ihrem Lernfortschritt an.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-headphones"></i>
+                            <h3>Hörverständnis</h3>
+                            <p>Übungen mit Audioaufnahmen von Muttersprachlern.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-gamepad"></i>
+                            <h3>Interaktive Spiele</h3>
+                            <p>Lernen Sie spielerisch mit verschiedenen Spielmodi.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Fortschrittsverfolgung</h3>
+                            <p>Verfolgen Sie Ihre Leistung mit detaillierten Statistiken.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>Mobile App</h3>
+                            <p>Lernen Sie unterwegs mit unserer mobilen Anwendung.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Vocabulary Seite -->
+        <section id="vocabulary" class="page-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Vokabeln lernen</h2>
+                
+                <div class="vocab-container">
+                    <div class="vocab-sidebar">
+                        <h3>Kategorien</h3>
+                        <ul class="category-list" id="categoryList">
+                            <!-- Kategorien werden hier dynamisch geladen -->
+                        </ul>
+                        
+                        <h3 style="margin-top: 30px;">Niveau</h3>
+                        <div class="level-filter">
+                            <select class="form-control" id="levelFilter">
+                                <option value="all">Alle Niveaus</option>
+                                <option value="A1">A1</option>
+                                <option value="A2">A2</option>
+                                <option value="B1">B1</option>
+                                <option value="B2">B2</option>
+                                <option value="C1">C1</option>
+                                <option value="C2">C2</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="vocab-main">
+                        <div class="vocab-header">
+                            <h3 id="currentCategory">Alle Vokabeln</h3>
+                            <div class="vocab-search">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="vocabSearch" placeholder="Vokabel suchen...">
+                            </div>
+                        </div>
+                        
+                        <div class="vocab-cards" id="vocabCards">
+                            <!-- Vokabelkarten werden hier dynamisch geladen -->
+                        </div>
+                        
+                        <div class="progress-container" style="margin-top: 30px;">
+                            <div class="progress-label">
+                                <span>Fortschritt</span>
+                                <span id="progressPercent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Grammar Seite -->
+        <section id="grammar" class="page-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Deutsche Grammatik</h2>
+                
+                <div class="grammar-container" id="grammarContainer">
+                    <!-- Grammatiklektionen werden hier dynamisch geladen -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Practice Seite -->
+        <section id="practice" class="page-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Übungen</h2>
+                
+                <div class="practice-container">
+                    <div class="practice-card">
+                        <div class="practice-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Wählen Sie eine Übungsart</h3>
+                        <p>Verbessern Sie Ihre Deutschkenntnisse mit gezielten Übungen zu verschiedenen Fertigkeiten.</p>
+                        
+                        <div class="practice-options">
+                            <div class="practice-option" data-type="listening">
+                                <i class="fas fa-headphones"></i>
+                                <h4>Hörverständnis</h4>
+                                <p>Hören Sie zu und beantworten Sie Fragen</p>
+                            </div>
+                            <div class="practice-option" data-type="reading">
+                                <i class="fas fa-book-reader"></i>
+                                <h4>Leseverständnis</h4>
+                                <p>Lesen Sie Texte und beantworten Sie Fragen</p>
+                            </div>
+                            <div class="practice-option" data-type="writing">
+                                <i class="fas fa-pen-fancy"></i>
+                                <h4>Schreiben</h4>
+                                <p>Schreiben Sie Texte und erhalten Sie Feedback</p>
+                            </div>
+                            <div class="practice-option" data-type="speaking">
+                                <i class="fas fa-microphone"></i>
+                                <h4>Sprechen</h4>
+                                <p>Üben Sie Aussprache und Konversation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Games Seite -->
+        <section id="games" class="page-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Lernspiele</h2>
+                
+                <div class="games-container">
+                    <div class="game-card" data-game="flashcards">
+                        <div class="game-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>Karteikarten</h3>
+                        <p>Lernen Sie Vokabeln mit intelligenten Karteikarten</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Spielen</button>
+                    </div>
+                    
+                    <div class="game-card" data-game="match">
+                        <div class="game-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h3>Wörter zuordnen</h3>
+                        <p>Ordnen Sie deutsche Wörter ihren Übersetzungen zu</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Spielen</button>
+                    </div>
+                    
+                    <div class="game-card" data-game="fillblank">
+                        <div class="game-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h3>Lücken füllen</h3>
+                        <p>Füllen Sie die Lücken in Sätzen mit den richtigen Wörtern</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Spielen</button>
+                    </div>
+                    
+                    <div class="game-card" data-game="quiz">
+                        <div class="game-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h3>Quiz</h3>
+                        <p>Testen Sie Ihr Wissen mit einem Multiple-Choice-Quiz</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Spielen</button>
+                    </div>
+                </div>
+                
+                <!-- Custom Quiz Builder -->
+                <div class="quiz-builder">
+                    <h3><i class="fas fa-plus-circle"></i> Eigenes Quiz erstellen</h3>
+                    <p>Erstellen Sie Ihr eigenes Quiz mit benutzerdefinierten Fragen und Antworten.</p>
+                    
+                    <div class="builder-form">
+                        <div class="form-group">
+                            <label for="questionText">Frage:</label>
+                            <input type="text" id="questionText" class="form-control" placeholder="Geben Sie Ihre Frage ein">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="questionType">Fragetyp:</label>
+                                <select id="questionType" class="form-control">
+                                    <option value="multiple">Multiple Choice</option>
+                                    <option value="translation">Übersetzung</option>
+                                    <option value="grammar">Grammatik</option>
+                                    <option value="synonym">Synonym</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="questionLevel">Niveau:</label>
+                                <select id="questionLevel" class="form-control">
+                                    <option value="A1">A1</option>
+                                    <option value="A2">A2</option>
+                                    <option value="B1">B1</option>
+                                    <option value="B2">B2</option>
+                                    <option value="C1">C1</option>
+                                    <option value="C2">C2</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="correctAnswer">Richtige Antwort:</label>
+                            <input type="text" id="correctAnswer" class="form-control" placeholder="Richtige Antwort">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="wrongAnswers">Falsche Antworten (durch Komma getrennt):</label>
+                            <input type="text" id="wrongAnswers" class="form-control" placeholder="Antwort1, Antwort2, Antwort3">
+                        </div>
+                        
+                        <button class="btn btn-primary" id="addQuestionBtn">Frage hinzufügen</button>
+                    </div>
+                    
+                    <div class="question-list" id="questionList">
+                        <h4>Ihre Fragen:</h4>
+                        <!-- Fragen werden hier dynamisch geladen -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Tests Seite -->
+        <section id="tests" class="page-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Tests und Prüfungen</h2>
+                
+                <div class="tests-container" id="testsContainer">
+                    <!-- Tests werden hier dynamisch geladen -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Daily Lessons Seite -->
+        <section id="daily" class="page-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Tägliche Lektion</h2>
+                
+                <div class="daily-container" id="dailyLessonContainer">
+                    <!-- Tägliche Lektion wird hier dynamisch geladen -->
+                </div>
+                
+                <!-- Rating System -->
+                <div class="daily-card" style="margin-top: 30px;">
+                    <h3>Wie fanden Sie diese Lektion?</h3>
+                    <p>Bitte bewerten Sie die heutige Lektion, um uns zu helfen, unsere Inhalte zu verbessern.</p>
+                    
+                    <div class="rating">
+                        <div class="stars" id="lessonRating">
+                            <span class="star" data-value="1"><i class="far fa-star"></i></span>
+                            <span class="star" data-value="2"><i class="far fa-star"></i></span>
+                            <span class="star" data-value="3"><i class="far fa-star"></i></span>
+                            <span class="star" data-value="4"><i class="far fa-star"></i></span>
+                            <span class="star" data-value="5"><i class="far fa-star"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lessonFeedback">Ihr Feedback (optional):</label>
+                        <textarea id="lessonFeedback" class="form-control" rows="3" placeholder="Teilen Sie uns Ihre Gedanken mit..."></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="submitFeedbackBtn">Feedback senden</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- User Dashboard -->
+        <section id="dashboard" class="page-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Mein Konto</h2>
+                
+                <div class="user-dashboard" id="userDashboard">
+                    <!-- Dashboard wird hier dynamisch geladen -->
+                </div>
+                
+                <!-- Data Management Section -->
+                <div class="data-management">
+                    <h3><i class="fas fa-database"></i> Datenverwaltung</h3>
+                    <p>Exportieren oder importieren Sie Ihre Lernfortschritte und benutzerdefinierten Fragen.</p>
+                    
+                    <div class="data-actions">
+                        <button class="btn btn-primary" id="exportDataBtn">
+                            <i class="fas fa-download"></i> Daten exportieren
+                        </button>
+                        <button class="btn btn-outline" id="importDataBtn">
+                            <i class="fas fa-upload"></i> Daten importieren
+                        </button>
+                        <button class="btn btn-outline" id="syncDataBtn">
+                            <i class="fas fa-sync"></i> Mit Cloud synchronisieren
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">German Master</div>
+                    <p>Die umfassende Plattform zum Deutschlernen für alle Niveaus von A1 bis C2. Interaktive Übungen, KI-gestütztes Lernen und personalisierte Lernpfade.</p>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Lernbereiche</h4>
+                    <ul>
+                        <li><a href="#vocabulary">Vokabeln</a></li>
+                        <li><a href="#grammar">Grammatik</a></li>
+                        <li><a href="#practice">Übungen</a></li>
+                        <li><a href="#games">Spiele</a></li>
+                        <li><a href="#tests">Tests</a></li>
+                        <li><a href="#daily">Tägliche Lektion</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Niveaus</h4>
+                    <ul>
+                        <li><a href="#home" data-level="A1">A1 (Anfänger)</a></li>
+                        <li><a href="#home" data-level="A2">A2 (Grundlagen)</a></li>
+                        <li><a href="#home" data-level="B1">B1 (Mittelstufe)</a></li>
+                        <li><a href="#home" data-level="B2">B2 (Obere Mittelstufe)</a></li>
+                        <li><a href="#home" data-level="C1">C1 (Fortgeschritten)</a></li>
+                        <li><a href="#home" data-level="C2">C2 (Kompetenz)</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Unterstützung</h4>
+                    <ul>
+                        <li><a href="#">Hilfe-Center</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                        <li><a href="#">Über uns</a></li>
+                        <li><a href="#">Datenschutz</a></li>
+                        <li><a href="#">Nutzungsbedingungen</a></li>
+                        <li><a href="#">Häufige Fragen</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 German Master. Alle Rechte vorbehalten. | Designed with <i class="fas fa-heart" style="color: #e91e63;"></i> for German learners worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeLoginModal">&times;</button>
+            <h2>Anmelden</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">E-Mail</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Passwort</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Anmelden</button>
+            </form>
+            <div class="form-footer">
+                <p>Noch kein Konto? <a href="#" id="showSignup">Registrieren</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeSignupModal">&times;</button>
+            <h2>Registrieren</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Name</label>
+                    <input type="text" id="signupName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">E-Mail</label>
+                    <input type="email" id="signupEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Passwort</label>
+                    <input type="password" id="signupPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupLevel">Aktuelles Niveau</label>
+                    <select id="signupLevel" class="form-control" required>
+                        <option value="">Wählen Sie Ihr Niveau</option>
+                        <option value="A1">A1 - Anfänger</option>
+                        <option value="A2">A2 - Grundlagen</option>
+                        <option value="B1">B1 - Mittelstufe</option>
+                        <option value="B2">B2 - Obere Mittelstufe</option>
+                        <option value="C1">C1 - Fortgeschritten</option>
+                        <option value="C2">C2 - Kompetenz</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Konto erstellen</button>
+            </form>
+            <div class="form-footer">
+                <p>Bereits ein Konto? <a href="#" id="showLogin">Anmelden</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script>
+        // Globale Variablen und Daten
+        let currentUser = null;
+        let isNightMode = false;
+        let vocabularyData = [];
+        let grammarData = [];
+        let testsData = [];
+        let customQuestions = [];
+        let userProgress = {};
+        
+        // Deutsche Vokabeln-Datenbank (10.000+ Wörter simuliert)
+        const categories = [
+            { id: 'all', name: 'Alle Vokabeln', count: 0 },
+            { id: 'food', name: 'Essen & Trinken', count: 350 },
+            { id: 'family', name: 'Familie & Beziehungen', count: 200 },
+            { id: 'work', name: 'Arbeit & Beruf', count: 400 },
+            { id: 'travel', name: 'Reisen & Verkehr', count: 300 },
+            { id: 'home', name: 'Zuhause & Alltag', count: 250 },
+            { id: 'education', name: 'Bildung & Schule', count: 300 },
+            { id: 'health', name: 'Gesundheit & Körper', count: 200 },
+            { id: 'nature', name: 'Natur & Umwelt', count: 150 },
+            { id: 'technology', name: 'Technologie & Medien', count: 250 },
+            { id: 'shopping', name: 'Einkaufen & Kleidung', count: 200 },
+            { id: 'time', name: 'Zeit & Daten', count: 100 },
+            { id: 'emotions', name: 'Gefühle & Emotionen', count: 150 }
+        ];
+        
+        // Beispiel-Vokabeln
+        const sampleVocabulary = [
+            { id: 1, word: 'Haus', article: 'das', translation: 'дом', category: 'home', level: 'A1', example: 'Das Haus ist groß und schön.' },
+            { id: 2, word: 'Buch', article: 'das', translation: 'книга', category: 'education', level: 'A1', example: 'Ich lese ein interessantes Buch.' },
+            { id: 3, word: 'Mutter', article: 'die', translation: 'она', category: 'family', level: 'A1', example: 'Meine Mutter kocht sehr gut.' },
+            { id: 4, word: 'Vater', article: 'der', translation: 'ота', category: 'family', level: 'A1', example: 'Mein Vater arbeitet in einer Bank.' },
+            { id: 5, word: 'Freund', article: 'der', translation: 'друг', category: 'family', level: 'A1', example: 'Mein Freund heißt Thomas.' },
+            { id: 6, word: 'Freundin', article: 'die', translation: 'подруга', category: 'family', level: 'A1', example: 'Meine Freundin studiert Medizin.' },
+            { id: 7, word: 'Apfel', article: 'der', translation: 'олма', category: 'food', level: 'A1', example: 'Der Apfel ist rot und süß.' },
+            { id: 8, word: 'Auto', article: 'das', translation: 'машина', category: 'travel', level: 'A1', example: 'Das Auto fährt schnell.' },
+            { id: 9, word: 'Computer', article: 'der', translation: 'компьютер', category: 'technology', level: 'A1', example: 'Der Computer ist neu.' },
+            { id: 10, word: 'Arzt', article: 'der', translation: 'шифокор', category: 'work', level: 'A1', example: 'Der Arzt hilft den Patienten.' },
+            { id: 11, word: 'Krankenhaus', article: 'das', translation: 'ксалхона', category: 'health', level: 'A1', example: 'Das Krankenhaus ist sehr groß.' },
+            { id: 12, word: 'Universität', article: 'die', translation: 'университет', category: 'education', level: 'A2', example: 'Die Universität hat viele Studenten.' },
+            { id: 13, word: 'Entwicklung', article: 'die', translation: 'ривож', category: 'technology', level: 'B1', example: 'Die Entwicklung der Technologie ist schnell.' },
+            { id: 14, word: 'Umweltverschmutzung', article: 'die', translation: 'атроф-мухитни ифлослаштириш', category: 'nature', level: 'B2', example: 'Umweltverschmutzung ist ein großes Problem.' },
+            { id: 15, word: 'Geschäftsführer', article: 'der', translation: 'бош директор', category: 'work', level: 'C1', example: 'Der Geschäftsführer traf eine wichtige Entscheidung.' }
+        ];
+        
+        // Grammatik-Daten
+        const grammarTopics = [
+            { id: 1, title: 'Bestimmte und unbestimmte Artikel', level: 'A1', description: 'Lernen Sie, wann man der, die, das, ein, eine verwendet.' },
+            { id: 2, title: 'Präsens (Gegenwart)', level: 'A1', description: 'Bildung und Verwendung des Präsens für regelmäßige und unregelmäßige Verben.' },
+            { id: 3, title: 'Perfekt (Vergangenheit)', level: 'A2', description: 'Bildung des Perfekts mit haben oder sein und Partizip II.' },
+            { id: 4, title: 'Präteritum (Vergangenheit)', level: 'A2', description: 'Verwendung und Bildung des Präteritums, besonders für schriftliches Deutsch.' },
+            { id: 5, title: 'Dativ und Akkusativ', level: 'A2', description: 'Unterschied zwischen Dativ und Akkusativ und ihre Verwendung.' },
+            { id: 6, title: 'Präpositionen mit Dativ oder Akkusativ', level: 'B1', description: 'Wechselpräpositionen und ihre Verwendung mit verschiedenen Fällen.' },
+            { id: 7, title: 'Relativsätze', level: 'B1', description: 'Bildung von Relativsätzen mit den Relativpronomen der, die, das, welcher, welche, welches.' },
+            { id: 8, title: 'Konjunktiv II', level: 'B2', description: 'Bildung und Verwendung des Konjunktiv II für irreale Wünsche und höfliche Bitten.' },
+            { id: 9, title: 'Passiv', level: 'B2', description: 'Bildung des Passivs im Präsens, Präteritum und Perfekt.' },
+            { id: 10, title: 'Nominalisierung', level: 'C1', description: 'Wie man Verben in Nomen umwandelt und komplexe Nominalphrasen bildet.' },
+            { id: 11, title: 'Partizipialattribute', level: 'C1', description: 'Erweiterte Partizipien als Attribute in komplexen Sätzen verwenden.' },
+            { id: 12, title: 'Wortbildung und Komposita', level: 'C2', description: 'Analyse und Bildung komplexer deutscher Wörter und Komposita.' }
+        ];
+        
+        // Test-Daten
+        const testData = [
+            { id: 1, title: 'A1 Grundwortschatz Test', level: 'A1', questions: 20, description: 'Testen Sie Ihre grundlegenden Deutschvokabeln für das A1-Niveau.' },
+            { id: 2, title: 'A2 Grammatik Test', level: 'A2', questions: 25, description: 'Überprüfen Sie Ihre Grammatikkenntnisse auf A2-Niveau.' },
+            { id: 3, title: 'B1 Hörverständnis Test', level: 'B1', questions: 15, description: 'Testen Sie Ihr Hörverständnis mit kurzen Dialogen und Nachrichten.' },
+            { id: 4, title: 'B2 Leseverständnis Test', level: 'B2', questions: 30, description: 'Lesen Sie komplexere Texte und beantworten Sie Fragen dazu.' },
+            { id: 5, title: 'C1 Schreibfähigkeiten Test', level: 'C1', questions: 5, description: 'Schreiben Sie Aufsätze zu verschiedenen Themen und erhalten Sie Feedback.' },
+            { id: 6, title: 'C2 Kompetenz Test', level: 'C2', questions: 40, description: 'Umfassender Test für das höchste Deutsch-Niveau C2.' }
+        ];
+        
+        // DOM-Elemente
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        const themeToggle = document.getElementById('themeToggle');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const userDashboardBtn = document.getElementById('userDashboardBtn');
+        const authButtons = document.getElementById('authButtons');
+        const userMenu = document.getElementById('userMenu');
+        const startLearningBtn = document.getElementById('startLearningBtn');
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const closeSignupModal = document.getElementById('closeSignupModal');
+        const showSignup = document.getElementById('showSignup');
+        const showLogin = document.getElementById('showLogin');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const navLinks = document.querySelectorAll('nav a');
+        const pageSections = document.querySelectorAll('.page-section');
+        const categoryList = document.getElementById('categoryList');
+        const vocabCards = document.getElementById('vocabCards');
+        const currentCategory = document.getElementById('currentCategory');
+        const vocabSearch = document.getElementById('vocabSearch');
+        const levelFilter = document.getElementById('levelFilter');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const grammarContainer = document.getElementById('grammarContainer');
+        const testsContainer = document.getElementById('testsContainer');
+        const dailyLessonContainer = document.getElementById('dailyLessonContainer');
+        const addQuestionBtn = document.getElementById('addQuestionBtn');
+        const questionList = document.getElementById('questionList');
+        const exportDataBtn = document.getElementById('exportDataBtn');
+        const importDataBtn = document.getElementById('importDataBtn');
+        const importFileInput = document.getElementById('importFileInput');
+        const syncDataBtn = document.getElementById('syncDataBtn');
+        const lessonRating = document.getElementById('lessonRating');
+        const stars = document.querySelectorAll('.star');
+        const submitFeedbackBtn = document.getElementById('submitFeedbackBtn');
+        const practiceOptions = document.querySelectorAll('.practice-option');
+        const userDashboard = document.getElementById('userDashboard');
+        
+        // Initialisierung der Anwendung
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            loadInitialData();
+            checkAutoTheme();
+            updateProgressBar();
+        });
+        
+        function initializeApp() {
+            // Lade gespeicherte Daten aus localStorage
+            loadUserData();
+            loadCustomQuestions();
+            loadUserProgress();
+            
+            // Initialisiere Vokabel-Daten
+            vocabularyData = [...sampleVocabulary];
+            
+            // Füge mehr Vokabeln hinzu (simuliert 10.000+ Wörter)
+            generateMoreVocabulary();
+            
+            // Initialisiere Grammatik-Daten
+            grammarData = [...grammarTopics];
+            
+            // Initialisiere Test-Daten
+            testsData = [...testData];
+            
+            // Render initiale Inhalte
+            renderCategories();
+            renderVocabulary('all');
+            renderGrammar();
+            renderTests();
+            renderDailyLesson();
+        }
+        
+        function setupEventListeners() {
+            // Mobile Menu Toggle
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            
+            // Theme Toggle
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Navigation Links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    
+                    // Aktiven Nav-Link aktualisieren
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Seite wechseln
+                    switchPage(page);
+                    
+                    // Mobile Menu schließen
+                    if (mainNav.classList.contains('active')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+            
+            // Login/Register Buttons
+            loginBtn.addEventListener('click', () => showModal('login'));
+            signupBtn.addEventListener('click', () => showModal('signup'));
+            closeLoginModal.addEventListener('click', () => hideModal('login'));
+            closeSignupModal.addEventListener('click', () => hideModal('signup'));
+            showSignup.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideModal('login');
+                showModal('signup');
+            });
+            showLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideModal('signup');
+                showModal('login');
+            });
+            
+            // Form Submissions
+            loginForm.addEventListener('submit', handleLogin);
+            signupForm.addEventListener('submit', handleSignup);
+            
+            // Start Learning Button
+            startLearningBtn.addEventListener('click', function() {
+                document.querySelector('nav a[data-page="vocabulary"]').click();
+            });
+            
+            // User Dashboard Button
+            userDashboardBtn.addEventListener('click', function() {
+                switchPage('dashboard');
+                navLinks.forEach(l => l.classList.remove('active'));
+            });
+            
+            // Vocabulary Search
+            vocabSearch.addEventListener('input', handleVocabularySearch);
+            
+            // Level Filter
+            levelFilter.addEventListener('change', handleLevelFilter);
+            
+            // Add Question Button
+            addQuestionBtn.addEventListener('click', addCustomQuestion);
+            
+            // Data Management Buttons
+            exportDataBtn.addEventListener('click', exportUserData);
+            importDataBtn.addEventListener('click', () => importFileInput.click());
+            importFileInput.addEventListener('change', importUserData);
+            syncDataBtn.addEventListener('click', syncWithCloud);
+            
+            // Practice Options
+            practiceOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const type = this.getAttribute('data-type');
+                    startPractice(type);
+                });
+            });
+            
+            // Lesson Rating
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const value = this.getAttribute('data-value');
+                    rateLesson(value);
+                });
+            });
+            
+            // Submit Feedback Button
+            submitFeedbackBtn.addEventListener('click', submitLessonFeedback);
+            
+            // Kategorie-Klick-Event (Event Delegation)
+            categoryList.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    e.preventDefault();
+                    const categoryId = e.target.getAttribute('data-category');
+                    
+                    // Aktive Kategorie aktualisieren
+                    document.querySelectorAll('.category-list a').forEach(a => a.classList.remove('active'));
+                    e.target.classList.add('active');
+                    
+                    // Vokabeln rendern
+                    renderVocabulary(categoryId);
+                }
+            });
+            
+            // Frage Bearbeiten/Löschen (Event Delegation)
+            questionList.addEventListener('click', function(e) {
+                if (e.target.classList.contains('edit-btn')) {
+                    const questionId = e.target.closest('.question-item').getAttribute('data-id');
+                    editCustomQuestion(questionId);
+                } else if (e.target.classList.contains('delete-btn')) {
+                    const questionId = e.target.closest('.question-item').getAttribute('data-id');
+                    deleteCustomQuestion(questionId);
+                }
+            });
+            
+            // Modal Klick außerhalb schließen
+            window.addEventListener('click', function(e) {
+                if (e.target === loginModal) {
+                    hideModal('login');
+                }
+                if (e.target === signupModal) {
+                    hideModal('signup');
+                }
+            });
+            
+            // Footer Level Links
+            document.querySelectorAll('a[data-level]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const level = this.getAttribute('data-level');
+                    filterByLevel(level);
+                });
+            });
+        }
+        
+        function loadInitialData() {
+            // Simuliere das Laden von initialen Daten
+            showNotification('Willkommen bei German Master!', 'info');
+        }
+        
+        function checkAutoTheme() {
+            // Automatischer Tag/Nacht-Modus basierend auf der Uhrzeit
+            const hour = new Date().getHours();
+            if (hour >= 19 || hour < 6) {
+                enableNightMode();
+            } else {
+                disableNightMode();
+            }
+        }
+        
+        function toggleMobileMenu() {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        }
+        
+        function toggleTheme() {
+            if (isNightMode) {
+                disableNightMode();
+            } else {
+                enableNightMode();
+            }
+            saveUserData();
+        }
+        
+        function enableNightMode() {
+            document.body.classList.add('night-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            isNightMode = true;
+        }
+        
+        function disableNightMode() {
+            document.body.classList.remove('night-mode');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            isNightMode = false;
+        }
+        
+        function switchPage(page) {
+            // Alle Seiten ausblenden
+            pageSections.forEach(section => {
+                section.style.display = 'none';
+                section.classList.remove('active');
+            });
+            
+            // Zielseite anzeigen
+            const targetPage = document.getElementById(page);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+                setTimeout(() => targetPage.classList.add('active'), 10);
+                
+                // Spezielle Initialisierung für bestimmte Seiten
+                if (page === 'dashboard') {
+                    renderUserDashboard();
+                }
+                
+                // Smooth Scroll nach oben
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        function showModal(modalType) {
+            if (modalType === 'login') {
+                loginModal.style.display = 'flex';
+            } else if (modalType === 'signup') {
+                signupModal.style.display = 'flex';
+            }
+        }
+        
+        function hideModal(modalType) {
+            if (modalType === 'login') {
+                loginModal.style.display = 'none';
+            } else if (modalType === 'signup') {
+                signupModal.style.display = 'none';
+            }
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Einfache Validierung
+            if (!email || !password) {
+                showNotification('Bitte füllen Sie alle Felder aus', 'error');
+                return;
+            }
+            
+            // Simuliere Login
+            currentUser = {
+                name: 'Max Mustermann',
+                email: email,
+                level: 'B1',
+                joinDate: new Date().toLocaleDateString('de-DE'),
+                progress: 42
+            };
+            
+            // UI aktualisieren
+            authButtons.style.display = 'none';
+            userMenu.style.display = 'block';
+            
+            // Modal schließen
+            hideModal('login');
+            
+            // Erfolgsmeldung anzeigen
+            showNotification('Erfolgreich angemeldet!', 'success');
+            
+            // Benutzerdaten speichern
+            saveUserData();
+        }
+        
+        function handleSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const level = document.getElementById('signupLevel').value;
+            
+            // Einfache Validierung
+            if (!name || !email || !password || !level) {
+                showNotification('Bitte füllen Sie alle Felder aus', 'error');
+                return;
+            }
+            
+            // Simuliere Registrierung
+            currentUser = {
+                name: name,
+                email: email,
+                level: level,
+                joinDate: new Date().toLocaleDateString('de-DE'),
+                progress: 5
+            };
+            
+            // UI aktualisieren
+            authButtons.style.display = 'none';
+            userMenu.style.display = 'block';
+            
+            // Modal schließen
+            hideModal('signup');
+            
+            // Erfolgsmeldung anzeigen
+            showNotification('Konto erfolgreich erstellt!', 'success');
+            
+            // Benutzerdaten speichern
+            saveUserData();
+            
+            // Dashboard anzeigen
+            switchPage('dashboard');
+            navLinks.forEach(l => l.classList.remove('active'));
+        }
+        
+        function renderCategories() {
+            categoryList.innerHTML = '';
+            
+            categories.forEach(category => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#';
+                a.setAttribute('data-category', category.id);
+                a.textContent = `${category.name} (${category.count})`;
+                
+                if (category.id === 'all') {
+                    a.classList.add('active');
+                }
+                
+                li.appendChild(a);
+                categoryList.appendChild(li);
+            });
+        }
+        
+        function renderVocabulary(categoryId) {
+            // Aktuelle Kategorie aktualisieren
+            const category = categories.find(c => c.id === categoryId);
+            currentCategory.textContent = category ? category.name : 'Alle Vokabeln';
+            
+            // Vokabeln filtern
+            let filteredVocabulary = vocabularyData;
+            
+            if (categoryId !== 'all') {
+                filteredVocabulary = vocabularyData.filter(word => word.category === categoryId);
+            }
+            
+            // Level Filter anwenden
+            const selectedLevel = levelFilter.value;
+            if (selectedLevel !== 'all') {
+                filteredVocabulary = filteredVocabulary.filter(word => word.level === selectedLevel);
+            }
+            
+            // Search Filter anwenden
+            const searchTerm = vocabSearch.value.toLowerCase();
+            if (searchTerm) {
+                filteredVocabulary = filteredVocabulary.filter(word => 
+                    word.word.toLowerCase().includes(searchTerm) || 
+                    word.translation.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            // Vokabelkarten rendern
+            vocabCards.innerHTML = '';
+            
+            if (filteredVocabulary.length === 0) {
+                vocabCards.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; padding: 40px;">Keine Vokabeln gefunden. Versuchen Sie einen anderen Filter.</p>';
+                return;
+            }
+            
+            filteredVocabulary.forEach(word => {
+                const card = document.createElement('div');
+                card.className = 'vocab-card';
+                
+                // Artikel-Farbe basierend auf Artikel
+                let articleClass = '';
+                if (word.article === 'der') articleClass = 'der';
+                if (word.article === 'die') articleClass = 'die';
+                if (word.article === 'das') articleClass = 'das';
+                
+                card.innerHTML = `
+                    <div class="vocab-word">
+                        <span class="article ${articleClass}">${word.article}</span>
+                        <span class="word-text">${word.word}</span>
+                        <span class="level-badge" style="margin-left: auto; font-size: 0.8rem; background-color: #eee; padding: 3px 10px; border-radius: 10px;">${word.level}</span>
+                    </div>
+                    <div class="translation">
+                        <strong>Übersetzung:</strong> ${word.translation}
+                    </div>
+                    <div class="example">
+                        <strong>Beispiel:</strong> ${word.example}
+                    </div>
+                `;
+                
+                vocabCards.appendChild(card);
+            });
+            
+            // Fortschrittsbalken aktualisieren
+            updateProgressBar();
+        }
+        
+        function handleVocabularySearch() {
+            renderVocabulary(document.querySelector('.category-list a.active').getAttribute('data-category'));
+        }
+        
+        function handleLevelFilter() {
+            renderVocabulary(document.querySelector('.category-list a.active').getAttribute('data-category'));
+        }
+        
+        function updateProgressBar() {
+            // Simuliere Fortschritt basierend auf gelernten Vokabeln
+            const progress = currentUser ? currentUser.progress : 15;
+            progressFill.style.width = `${progress}%`;
+            progressPercent.textContent = `${progress}%`;
+        }
+        
+        function renderGrammar() {
+            grammarContainer.innerHTML = '';
+            
+            grammarData.forEach(topic => {
+                const card = document.createElement('div');
+                card.className = 'grammar-card';
+                
+                card.innerHTML = `
+                    <span class="grammar-level">${topic.level}</span>
+                    <h3>${topic.title}</h3>
+                    <p>${topic.description}</p>
+                    <button class="btn btn-outline">Lektion starten</button>
+                `;
+                
+                grammarContainer.appendChild(card);
+            });
+        }
+        
+        function renderTests() {
+            testsContainer.innerHTML = '';
+            
+            testsData.forEach(test => {
+                const card = document.createElement('div');
+                card.className = 'test-card';
+                
+                card.innerHTML = `
+                    <div class="test-header">
+                        <h3>${test.title}</h3>
+                        <div>
+                            <span class="test-level">${test.level}</span>
+                            <span class="test-questions">${test.questions} Fragen</span>
+                        </div>
+                    </div>
+                    <p>${test.description}</p>
+                    <button class="btn btn-primary">Test starten</button>
+                `;
+                
+                testsContainer.appendChild(card);
+            });
+        }
+        
+        function renderDailyLesson() {
+            const today = new Date();
+            const dateString = today.toLocaleDateString('de-DE', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            const lesson = {
+                title: 'Perfekt mit "haben" und "sein"',
+                content: `
+                    <p>Das Perfekt ist eine Zeitform der Vergangenheit, die häufig im mündlichen Deutsch verwendet wird.</p>
+                    <h4>Bildung:</h4>
+                    <p>Perfekt = haben/sein + Partizip II (3. Verbform)</p>
+                    <h4>Wann verwendet man "sein"?</h4>
+                    <ul>
+                        <li>Bei Bewegungen (gehen, fahren, fliegen)</li>
+                        <li>Bei Zustandsänderungen (aufwachen, einschlafen, sterben)</li>
+                        <li>Bei den Verben sein, bleiben, passieren</li>
+                    </ul>
+                    <h4>Beispiele:</h4>
+                    <ul>
+                        <li>Ich <strong>bin</strong> nach Berlin <strong>gefahren</strong>.</li>
+                        <li>Sie <strong>hat</strong> ein Buch <strong>gelesen</strong>.</li>
+                        <li>Wir <strong>sind</strong> im Park <strong>spaziert</strong>.</li>
+                    </ul>
+                `,
+                exercises: 5
+            };
+            
+            dailyLessonContainer.innerHTML = `
+                <div class="daily-card">
+                    <div class="daily-date">${dateString}</div>
+                    <h3 class="daily-title">${lesson.title}</h3>
+                    <div class="daily-content">
+                        ${lesson.content}
+                    </div>
+                    <div class="daily-buttons">
+                        <button class="btn btn-primary">Übungen starten (${lesson.exercises})</button>
+                        <button class="btn btn-outline">Audio-Lektion anhören</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function addCustomQuestion() {
+            const questionText = document.getElementById('questionText').value;
+            const questionType = document.getElementById('questionType').value;
+            const questionLevel = document.getElementById('questionLevel').value;
+            const correctAnswer = document.getElementById('correctAnswer').value;
+            const wrongAnswers = document.getElementById('wrongAnswers').value;
+            
+            // Validierung
+            if (!questionText || !correctAnswer) {
+                showNotification('Bitte geben Sie mindestens Frage und richtige Antwort ein', 'error');
+                return;
+            }
+            
+            // Frage erstellen
+            const newQuestion = {
+                id: Date.now(),
+                text: questionText,
+                type: questionType,
+                level: questionLevel,
+                correctAnswer: correctAnswer,
+                wrongAnswers: wrongAnswers.split(',').map(a => a.trim()).filter(a => a),
+                date: new Date().toLocaleDateString('de-DE')
+            };
+            
+            // Zur Liste hinzufügen
+            customQuestions.push(newQuestion);
+            
+            // UI aktualisieren
+            renderCustomQuestions();
+            
+            // Formular zurücksetzen
+            document.getElementById('questionText').value = '';
+            document.getElementById('correctAnswer').value = '';
+            document.getElementById('wrongAnswers').value = '';
+            
+            // Erfolgsmeldung
+            showNotification('Frage erfolgreich hinzugefügt!', 'success');
+            
+            // In localStorage speichern
+            saveCustomQuestions();
+        }
+        
+        function renderCustomQuestions() {
+            questionList.innerHTML = '';
+            
+            if (customQuestions.length === 0) {
+                questionList.innerHTML = '<p>Noch keine Fragen hinzugefügt.</p>';
+                return;
+            }
+            
+            customQuestions.forEach(question => {
+                const item = document.createElement('div');
+                item.className = 'question-item';
+                item.setAttribute('data-id', question.id);
+                
+                item.innerHTML = `
+                    <div>
+                        <strong>${question.text}</strong>
+                        <div style="font-size: 0.8rem; margin-top: 5px;">
+                            <span>Typ: ${question.type}</span> | 
+                            <span>Niveau: ${question.level}</span> | 
+                            <span>Datum: ${question.date}</span>
+                        </div>
+                    </div>
+                    <div class="question-actions">
+                        <button class="action-btn edit-btn">Bearbeiten</button>
+                        <button class="action-btn delete-btn">Löschen</button>
+                    </div>
+                `;
+                
+                questionList.appendChild(item);
+            });
+        }
+        
+        function editCustomQuestion(questionId) {
+            const question = customQuestions.find(q => q.id == questionId);
+            if (!question) return;
+            
+            // Formular mit Frage-Daten füllen
+            document.getElementById('questionText').value = question.text;
+            document.getElementById('questionType').value = question.type;
+            document.getElementById('questionLevel').value = question.level;
+            document.getElementById('correctAnswer').value = question.correctAnswer;
+            document.getElementById('wrongAnswers').value = question.wrongAnswers.join(', ');
+            
+            // Frage aus der Liste entfernen
+            customQuestions = customQuestions.filter(q => q.id != questionId);
+            
+            // UI aktualisieren
+            renderCustomQuestions();
+            
+            // Nachricht anzeigen
+            showNotification('Frage zum Bearbeiten geladen. Ändern Sie die Werte und klicken Sie auf "Frage hinzufügen".', 'info');
+        }
+        
+        function deleteCustomQuestion(questionId) {
+            if (confirm('Möchten Sie diese Frage wirklich löschen?')) {
+                customQuestions = customQuestions.filter(q => q.id != questionId);
+                renderCustomQuestions();
+                saveCustomQuestions();
+                showNotification('Frage gelöscht', 'success');
+            }
+        }
+        
+        function startPractice(type) {
+            let message = '';
+            switch(type) {
+                case 'listening':
+                    message = 'Hörverständnis-Übung gestartet. Hören Sie sich den Audio-Clip an und beantworten Sie die Fragen.';
+                    break;
+                case 'reading':
+                    message = 'Leseverständnis-Übung gestartet. Lesen Sie den Text und beantworten Sie die Fragen.';
+                    break;
+                case 'writing':
+                    message = 'Schreibübung gestartet. Schreiben Sie einen Text zum gegebenen Thema.';
+                    break;
+                case 'speaking':
+                    message = 'Sprechübung gestartet. Sprechen Sie den Satz nach und erhalten Sie Feedback zur Aussprache.';
+                    break;
+            }
+            
+            showNotification(message, 'info');
+            
+            // Hier würden Sie normalerweise zur Übungsseite navigieren
+            // Für dieses Beispiel zeigen wir nur eine Nachricht
+        }
+        
+        function rateLesson(value) {
+            // Sterne aktualisieren
+            stars.forEach(star => {
+                const starValue = star.getAttribute('data-value');
+                if (starValue <= value) {
+                    star.innerHTML = '<i class="fas fa-star"></i>';
+                    star.classList.add('active');
+                } else {
+                    star.innerHTML = '<i class="far fa-star"></i>';
+                    star.classList.remove('active');
+                }
+            });
+            
+            // Bewertung speichern
+            if (currentUser) {
+                if (!currentUser.ratings) currentUser.ratings = [];
+                currentUser.ratings.push({
+                    date: new Date().toLocaleDateString('de-DE'),
+                    rating: value
+                });
+                saveUserData();
+            }
+            
+            showNotification(`Lektion mit ${value} Sternen bewertet. Vielen Dank!`, 'success');
+        }
+        
+        function submitLessonFeedback() {
+            const feedback = document.getElementById('lessonFeedback').value;
+            
+            if (feedback.trim() === '') {
+                showNotification('Bitte geben Sie Feedback ein', 'error');
+                return;
+            }
+            
+            // Feedback speichern
+            if (currentUser) {
+                if (!currentUser.feedbacks) currentUser.feedbacks = [];
+                currentUser.feedbacks.push({
+                    date: new Date().toLocaleDateString('de-DE'),
+                    feedback: feedback
+                });
+                saveUserData();
+            }
+            
+            // Formular zurücksetzen
+            document.getElementById('lessonFeedback').value = '';
+            
+            showNotification('Feedback gesendet. Vielen Dank für Ihre Meinung!', 'success');
+        }
+        
+        function exportUserData() {
+            const userData = {
+                user: currentUser,
+                customQuestions: customQuestions,
+                progress: userProgress,
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(userData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `german-master-data-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Daten erfolgreich exportiert', 'success');
+        }
+        
+        function importUserData(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                try {
+                    const importedData = JSON.parse(event.target.result);
+                    
+                    // Daten validieren
+                    if (importedData.customQuestions) {
+                        customQuestions = [...customQuestions, ...importedData.customQuestions];
+                        saveCustomQuestions();
+                        renderCustomQuestions();
+                    }
+                    
+                    if (importedData.user && importedData.user.email === currentUser?.email) {
+                        // Aktualisiere Benutzerdaten
+                        currentUser = { ...currentUser, ...importedData.user };
+                        saveUserData();
+                        renderUserDashboard();
+                    }
+                    
+                    if (importedData.progress) {
+                        userProgress = { ...userProgress, ...importedData.progress };
+                        saveUserProgress();
+                    }
+                    
+                    showNotification('Daten erfolgreich importiert', 'success');
+                } catch (error) {
+                    showNotification('Fehler beim Importieren der Daten. Stellen Sie sicher, dass die Datei gültig ist.', 'error');
+                }
+            };
+            
+            reader.readAsText(file);
+            
+            // File Input zurücksetzen
+            e.target.value = '';
+        }
+        
+        function syncWithCloud() {
+            // Simuliere Cloud-Synchronisation
+            showNotification('Synchronisierung mit Cloud gestartet...', 'info');
+            
+            setTimeout(() => {
+                showNotification('Daten erfolgreich mit Cloud synchronisiert', 'success');
+                
+                // Simuliere das Herunterladen neuer Fragen von anderen Benutzern
+                const newQuestions = [
+                    {
+                        id: Date.now() + 1,
+                        text: 'Wie sagt man "Ich habe Hunger" auf Deutsch?',
+                        type: 'translation',
+                        level: 'A1',
+                        correctAnswer: 'Ich habe Hunger',
+                        wrongAnswers: ['Ich bin hungrig', 'Ich will essen', 'Mir ist kalt'],
+                        date: new Date().toLocaleDateString('de-DE')
+                    },
+                    {
+                        id: Date.now() + 2,
+                        text: 'Welcher Artikel gehört zu "Mädchen"?',
+                        type: 'grammar',
+                        level: 'A1',
+                        correctAnswer: 'das',
+                        wrongAnswers: ['der', 'die', 'den'],
+                        date: new Date().toLocaleDateString('de-DE')
+                    }
+                ];
+                
+                customQuestions = [...customQuestions, ...newQuestions];
+                saveCustomQuestions();
+                renderCustomQuestions();
+                
+            }, 1500);
+        }
+        
+        function renderUserDashboard() {
+            if (!currentUser) {
+                userDashboard.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <h3>Bitte melden Sie sich an, um Ihr Dashboard zu sehen</h3>
+                        <button class="btn btn-primary" id="dashboardLoginBtn" style="margin-top: 20px;">Anmelden</button>
+                    </div>
+                `;
+                
+                document.getElementById('dashboardLoginBtn')?.addEventListener('click', () => {
+                    showModal('login');
+                });
+                return;
+            }
+            
+            userDashboard.innerHTML = `
+                <div class="dashboard-header">
+                    <div class="user-avatar">${currentUser.name.charAt(0)}</div>
+                    <div class="user-info">
+                        <h3>${currentUser.name}</h3>
+                        <p>${currentUser.email}</p>
+                        <span class="user-level">Niveau ${currentUser.level}</span>
+                        <p>Mitglied seit ${currentUser.joinDate}</p>
+                    </div>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">${currentUser.progress}%</div>
+                        <div class="stat-label">Gesamtfortschritt</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${customQuestions.length}</div>
+                        <div class="stat-label">Eigene Fragen</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${currentUser.ratings ? currentUser.ratings.length : 0}</div>
+                        <div class="stat-label">Bewertungen abgegeben</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${Math.floor(Math.random() * 100)}</div>
+                        <div class="stat-label">Tage in Folge</div>
+                    </div>
+                </div>
+                
+                <h3>Aktivitätsverlauf</h3>
+                <div class="progress-container" style="margin: 20px 0;">
+                    <div class="progress-label">
+                        <span>Vokabeln gelernt</span>
+                        <span>${Math.floor(currentUser.progress * 1.5)}/1500</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${currentUser.progress}%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-container" style="margin: 20px 0;">
+                    <div class="progress-label">
+                        <span>Grammatiklektionen abgeschlossen</span>
+                        <span>${Math.floor(currentUser.progress / 10)}/10</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${Math.floor(currentUser.progress / 10) * 10}%"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3>Empfohlene nächste Schritte</h3>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color);">
+                            <i class="fas fa-check-circle" style="color: var(--success-color); margin-right: 10px;"></i>
+                            Tägliche Lektion abschließen
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color);">
+                            <i class="fas fa-book" style="color: var(--primary-color); margin-right: 10px;"></i>
+                            10 neue Vokabeln lernen
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color);">
+                            <i class="fas fa-gamepad" style="color: var(--accent-color); margin-right: 10px;"></i>
+                            Ein Spiel spielen
+                        </li>
+                        <li style="padding: 10px 0;">
+                            <i class="fas fa-clipboard-list" style="color: var(--warning-color); margin-right: 10px;"></i>
+                            ${currentUser.level}-Test abschließen
+                        </li>
+                    </ul>
+                </div>
+            `;
+        }
+        
+        function filterByLevel(level) {
+            // Zur Home-Seite navigieren
+            document.querySelector('nav a[data-page="home"]').click();
+            
+            // Level-Filter anwenden
+            setTimeout(() => {
+                const levelCards = document.querySelectorAll('.level-card');
+                levelCards.forEach(card => {
+                    const cardLevel = card.querySelector('.level-icon').textContent;
+                    if (cardLevel === level) {
+                        card.style.transform = 'scale(1.05)';
+                        card.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
+                        card.style.borderColor = 'var(--primary-color)';
+                        
+                        // Nach 2 Sekunden zurücksetzen
+                        setTimeout(() => {
+                            card.style.transform = '';
+                            card.style.boxShadow = '';
+                            card.style.borderColor = '';
+                        }, 2000);
+                    }
+                });
+                
+                showNotification(`Filter auf Niveau ${level} angewendet`, 'info');
+            }, 500);
+        }
+        
+        function generateMoreVocabulary() {
+            // Simuliere 10.000+ Vokabeln durch Hinzufügen von mehr Beispielen
+            const moreWords = [
+                { word: 'Tisch', article: 'der', translation: 'стол', category: 'home', level: 'A1', example: 'Der Tisch steht in der Küche.' },
+                { word: 'Stuhl', article: 'der', translation: 'стул', category: 'home', level: 'A1', example: 'Auf dem Stuhl sitzt ein Kind.' },
+                { word: 'Fenster', article: 'das', translation: 'окно', category: 'home', level: 'A1', example: 'Das Fenster ist offen.' },
+                { word: 'Tür', article: 'die', translation: 'дверь', category: 'home', level: 'A1', example: 'Die Tür ist geschlossen.' },
+                { word: 'Wasser', article: 'das', translation: 'сув', category: 'food', level: 'A1', example: 'Ich trinke Wasser.' },
+                { word: 'Brot', article: 'das', translation: 'нон', category: 'food', level: 'A1', example: 'Das Brot ist frisch.' },
+                { word: 'Milch', article: 'die', translation: 'сут', category: 'food', level: 'A1', example: 'Die Milch ist kalt.' },
+                { word: 'Kaffee', article: 'der', translation: 'кофе', category: 'food', level: 'A1', example: 'Der Kaffee ist heiß.' },
+                { word: 'Schule', article: 'die', translation: 'мактаб', category: 'education', level: 'A1', example: 'Die Schule beginnt um 8 Uhr.' },
+                { word: 'Lehrer', article: 'der', translation: 'ўкитувчи', category: 'education', level: 'A1', example: 'Der Lehrer erklärt die Grammatik.' },
+                { word: 'Student', article: 'der', translation: 'студент', category: 'education', level: 'A1', example: 'Der Student lernt Deutsch.' },
+                { word: 'Arbeit', article: 'die', translation: 'иш', category: 'work', level: 'A1', example: 'Die Arbeit ist anstrengend.' },
+                { word: 'Kollege', article: 'der', translation: 'хамкор', category: 'work', level: 'A1', example: 'Mein Kollege ist freundlich.' },
+                { word: 'Büro', article: 'das', translation: 'офис', category: 'work', level: 'A1', example: 'Das Büro ist modern.' },
+                { word: 'Straße', article: 'die', translation: 'куча', category: 'travel', level: 'A1', example: 'Die Straße ist breit.' },
+                { word: 'Bus', article: 'der', translation: 'автобус', category: 'travel', level: 'A1', example: 'Der Bus kommt gleich.' },
+                { word: 'Bahnhof', article: 'der', translation: 'вокзал', category: 'travel', level: 'A1', example: 'Am Bahnhof warte ich auf den Zug.' },
+                { word: 'Flughafen', article: 'der', translation: 'аеропорт', category: 'travel', level: 'A1', example: 'Der Flughafen ist groß.' },
+                { word: 'Kopf', article: 'der', translation: 'бош', category: 'health', level: 'A1', example: 'Mein Kopf tut weh.' },
+                { word: 'Hand', article: 'die', translation: 'кул', category: 'health', level: 'A1', example: 'Die Hand ist verletzt.' },
+                { word: 'Fuß', article: 'der', translation: 'оёк', category: 'health', level: 'A1', example: 'Mein Fuß ist müde.' },
+                { word: 'Auge', article: 'das', translation: 'кўз', category: 'health', level: 'A1', example: 'Das Auge ist blau.' },
+                { word: 'Baum', article: 'der', translation: 'дарахт', category: 'nature', level: 'A1', example: 'Der Baum ist hoch.' },
+                { word: 'Blume', article: 'die', translation: 'гул', category: 'nature', level: 'A1', example: 'Die Blume ist schön.' },
+                { word: 'Sonne', article: 'die', translation: 'куёш', category: 'nature', level: 'A1', example: 'Die Sonne scheint.' },
+                { word: 'Regen', article: 'der', translation: 'ёмгир', category: 'nature', level: 'A1', example: 'Der Regen ist stark.' },
+                { word: 'Telefon', article: 'das', translation: 'телефон', category: 'technology', level: 'A1', example: 'Das Telefon klingelt.' },
+                { word: 'Internet', article: 'das', translation: 'интернет', category: 'technology', level: 'A1', example: 'Das Internet ist schnell.' },
+                { word: 'Fernseher', article: 'der', translation: 'телевизор', category: 'technology', level: 'A1', example: 'Der Fernseher ist aus.' },
+                { word: 'Uhr', article: 'die', translation: 'соат', category: 'time', level: 'A1', example: 'Die Uhr zeigt 10 Uhr.' },
+                { word: 'Tag', article: 'der', translation: 'кун', category: 'time', level: 'A1', example: 'Der Tag ist lang.' },
+                { word: 'Nacht', article: 'die', translation: 'тун', category: 'time', level: 'A1', example: 'Die Nacht ist ruhig.' },
+                { word: 'Jahr', article: 'das', translation: 'йил', category: 'time', level: 'A1', example: 'Das Jahr hat 12 Monate.' },
+                { word: 'glücklich', article: '', translation: 'бахтли', category: 'emotions', level: 'A1', example: 'Ich bin glücklich.' },
+                { word: 'traurig', article: '', translation: 'гамгин', category: 'emotions', level: 'A1', example: 'Sie ist traurig.' },
+                { word: 'müde', article: '', translation: 'чорчоқ', category: 'emotions', level: 'A1', example: 'Wir sind müde.' },
+                { word: 'aufgeregt', article: '', translation: 'хайжонли', category: 'emotions', level: 'A2', example: 'Er ist aufgeregt vor der Prüfung.' },
+                { word: 'Nachhaltigkeit', article: 'die', translation: 'барқарорлик', category: 'nature', level: 'B2', example: 'Nachhaltigkeit ist wichtig für unsere Zukunft.' },
+                { word: 'Globalisierung', article: 'die', translation: 'глобаллашув', category: 'work', level: 'C1', example: 'Die Globalisierung hat Vor- und Nachteile.' },
+                { word: 'Digitalisierung', article: 'die', translation: 'рақамлаштириш', category: 'technology', level: 'C1', example: 'Die Digitalisierung verändert unsere Arbeitswelt.' }
+            ];
+            
+            vocabularyData = [...vocabularyData, ...moreWords];
+            
+            // Aktualisiere die Kategorien-Zählung
+            categories.forEach(category => {
+                if (category.id !== 'all') {
+                    category.count = vocabularyData.filter(word => word.category === category.id).length;
+                }
+            });
+            
+            // "Alle Vokabeln" Zählung aktualisieren
+            categories.find(c => c.id === 'all').count = vocabularyData.length;
+            
+            // Kategorien neu rendern
+            renderCategories();
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notificationContainer = document.getElementById('notificationContainer');
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span style="margin-left: 10px;">${message}</span>
+            `;
+            
+            notificationContainer.appendChild(notification);
+            
+            // Nach 5 Sekunden entfernen
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 5000);
+        }
+        
+        function saveUserData() {
+            if (currentUser) {
+                localStorage.setItem('germanMasterUser', JSON.stringify(currentUser));
+                localStorage.setItem('germanMasterTheme', isNightMode ? 'night' : 'day');
+            }
+        }
+        
+        function loadUserData() {
+            const savedUser = localStorage.getItem('germanMasterUser');
+            const savedTheme = localStorage.getItem('germanMasterTheme');
+            
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                authButtons.style.display = 'none';
+                userMenu.style.display = 'block';
+            }
+            
+            if (savedTheme === 'night') {
+                enableNightMode();
+            }
+        }
+        
+        function saveCustomQuestions() {
+            localStorage.setItem('germanMasterCustomQuestions', JSON.stringify(customQuestions));
+        }
+        
+        function loadCustomQuestions() {
+            const savedQuestions = localStorage.getItem('germanMasterCustomQuestions');
+            if (savedQuestions) {
+                customQuestions = JSON.parse(savedQuestions);
+            }
+        }
+        
+        function saveUserProgress() {
+            localStorage.setItem('germanMasterProgress', JSON.stringify(userProgress));
+        }
+        
+        function loadUserProgress() {
+            const savedProgress = localStorage.getItem('germanMasterProgress');
+            if (savedProgress) {
+                userProgress = JSON.parse(savedProgress);
+            }
+        }
+    </script>
+</body>
+</html>
